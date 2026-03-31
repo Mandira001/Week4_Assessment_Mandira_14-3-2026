@@ -1,0 +1,14 @@
+package com.lpu.order_service;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+import com.lpu.order_service.entity.BookDTO;
+
+@FeignClient(name = "BOOK-SERVICE")
+public interface BookClient {
+	
+	@GetMapping("/api/book/{id}")
+	BookDTO getBookById(@PathVariable long id);
+}

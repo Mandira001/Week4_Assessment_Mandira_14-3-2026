@@ -1,0 +1,30 @@
+package com.lpu.order_service;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+import com.lpu.order_service.entity.BookDTO;
+
+@FeignClient(name = "BOOK-SERVICE")
+public interface BookClient {
+	
+	@PostMapping("/api/book")
+	BookDTO saveBook(@RequestBody BookDTO book);
+	
+	@GetMapping("/api/book")
+	BookDTO getALLBook();
+	
+	@GetMapping("/api/book/{id}")
+	BookDTO getBookById(@PathVariable long id);
+	
+	@PutMapping("/api/book/{id}")
+	BookDTO updateBook(@RequestBody BookDTO book, @PathVariable long id);
+	
+	@DeleteMapping("/api/book/{id}")
+	BookDTO deleteBookById(@PathVariable long id);
+}
